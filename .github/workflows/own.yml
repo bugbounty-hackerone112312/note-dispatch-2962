@@ -1,0 +1,20 @@
+name: Dispatch prod
+on: deployment_status
+permissions:
+  actions: write
+jobs:
+  dispatch:
+    if: github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          NOTE: ${{ secrets.NOTE }}
+        run: |
+          answer=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+            -H "Authorization: token $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" \
+            -d '{"ref":"main"}')
+          echo "::notice title=DISPATCH::note=${#NOTE} dispatch=$answer sha=${GITHUB_SHA:0:12} ref='$GITHUB_REF' actor=$GITHUB_ACTOR"
