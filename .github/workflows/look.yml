@@ -1,0 +1,13 @@
+name: Look
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: look
+    steps:
+      - env:
+          NOTE: ${{ secrets.NOTE }}
+        run: echo "::notice title=Look::ref='$GITHUB_REF' actor=$GITHUB_ACTOR note=${#NOTE}"
