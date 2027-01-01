@@ -1,3 +1,3 @@
 # Dispatch test
 
-Invented text for a test.
+Made-up text for a test.
