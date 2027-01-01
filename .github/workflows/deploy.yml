@@ -1,0 +1,13 @@
+name: Deploy
+on: workflow_dispatch
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: production
+    steps:
+      - env:
+          KEY: ${{ secrets.DEPLOY_KEY }}
+          NOTE: ${{ secrets.NOTE }}
+        run: |
+          echo "::notice title=DEPLOY::key=${#KEY} note=${#NOTE} ref='$GITHUB_REF' actor=$GITHUB_ACTOR"
